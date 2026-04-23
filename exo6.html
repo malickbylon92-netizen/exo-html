@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice N°6</title>
+</head>
+<body>
+    <h1>Gestion des exceptions</h1>
+
+    <button onclick="message()">Cliquez ici pour afficher un message</button>
+
+    <script>
+        function message() {
+            try {
+                alert("Bienvenue\nVeuillez entrer votre page");
+                
+                // Simuler une erreur
+                throw new Error("Erreur simulée");
+            } 
+            catch (e) {
+                alert("Erreur : " + e.message + "\nDétails de l'erreur : " + e);
+            }
+        }
+    </script>
+</body>
+</html>

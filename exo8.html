@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice n°8</title>
+</head>
+
+<body>
+    <h1>Passage d'objets en paramètre</h1>
+
+    <div onmouseover="over(this)" onmouseout="out(this)">
+        Survolez ici pour changer la couleur du curseur
+    </div>
+
+    <script>
+        function over(obj) {
+            obj.innerHTML = "Le curseur est ici";
+            obj.style.backgroundColor = "rgb(255, 204, 204)";
+        }
+
+        function out(obj) {
+            obj.innerHTML = "Survolez ici pour changer la couleur du curseur";
+            obj.style.backgroundColor = "rgb(255, 255, 255)";
+        }
+    </script>
+</body>
+</html>

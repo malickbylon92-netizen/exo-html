@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice n°8</title>
+
+    <style>
+        .color-box {
+            background-color: #9DAB9A; /* Couleur de fond initiale */
+            width: 120px;
+            height: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Passage d'objets en paramètres</p>
+
+    <div class="color-box" onmouseover="mOver(this)" onmouseout="mOut(this)">
+        Passez le curseur ici
+    </div>
+
+    <script>
+        function mOver(obj) {
+            obj.innerHTML = "Merci !";
+            obj.style.backgroundColor = "rgb(0, 255, 0)"; // Couleur verte
+        }
+
+        function mOut(obj) {
+            obj.innerHTML = "Passez le curseur ici";
+            obj.style.backgroundColor = "rgb(255, 0, 0)"; // Couleur rouge
+        }
+    </script>
+</body>
+</html>

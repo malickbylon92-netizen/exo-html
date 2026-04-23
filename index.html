@@ -1,0 +1,58 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Liste des étudiants (XHR)</title>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody id="tableau">
+    </tbody>
+  </table>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var req = new XMLHttpRequest();
+      // Remplacez par l'URL correcte de votre API
+      req.open('GET', 'http://192.168.1.224/ciel2027/api/etudiants', true);
+      req.send();
+
+      req.onload = function() {
+        if (req.status >= 200 && req.status < 300) {
+          try {
+            var json = JSON.parse(req.responseText);
+            var html = '';
+            json.forEach(function(val) {
+              html += '<tr>';
+              html += '<td>' + (val.nom  !== undefined ? val.nom  : '') + '</td>';
+              html += '<td>' + (val.prenom !== undefined ? val.prenom : '') + '</td>';
+              html += '<td>' + (val.email  !== undefined ? val.email  : '') + '</td>';
+              html += '</tr>';
+            });
+            document.getElementById('tableau').innerHTML = html;
+          } catch (e) {
+            console.error('Erreur parsing JSON', e);
+            document.getElementById('tableau').innerHTML = '<tr><td colspan="3">Réponse invalide</td></tr>';
+          }
+        } else {
+          console.error('Erreur HTTP', req.status);
+          document.getElementById('tableau').innerHTML = '<tr><td colspan="3">Erreur de requête</td></tr>';
+        }
+      };
+
+      req.onerror = function() {
+        console.error('Erreur réseau');
+        document.getElementById('tableau').innerHTML = '<tr><td colspan="3">Erreur réseau</td></tr>';
+      };
+    });
+  </script>
+</body>
+</html>
